@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171716" />
+    <meta name="description" content="M. Mahesh is a Full Stack Engineer focused on backend engineering and AI-powered application development." />
+    <script>
+      (() => {
+        const prefersLight = window.matchMedia?.('(prefers-color-scheme: light)').matches ?? false
+        let theme = prefersLight ? 'light' : 'dark'
+
+        try {
+          const savedTheme = localStorage.getItem('portfolio-theme')
+          if (savedTheme === 'dark' || savedTheme === 'light') theme = savedTheme
+        } catch {
+          // Fall back to the operating system preference when storage is unavailable.
+        }
+
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#171716' : '#f7f5f0')
+      })()
+    </script>
+    <title>Mahesh Mantrala — Full Stack Engineer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
